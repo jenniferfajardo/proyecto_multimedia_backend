@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud Respondida</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .container-wrapper {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        .container {
+            padding: 40px;
+            background-color: #ffffff;
+            border-top: 10px solid #CA2355;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333333;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1 .icon {
+            font-size: 28px;
+            color: #CA2355;
+        }
+
+        .highlight {
+            color: #CA2355;
+            font-weight: bold;
+        }
+
+        p {
+            color: #555555;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #CA2355;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .footer {
+            background-color: #CA2355;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            color: white;
+            text-align: center;
+        }
+
+        a,
+        a:link,
+        a:visited {
+            color: #ffffff;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            max-width: 200px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-wrapper">
+        <div class="logo">
+            <img src="http://echonexus.co//src/assets/img/logo.png" alt="Logo Echo Nexus">
+        </div>
+        <div class="container">
+            <h1>Hola&nbsp;<span class="rosa"> {{usuario}}</span>,</h1>
+            <p>
+                Hemos procesado y respondido a tu solicitud registrada en el sistema. Aquí están los detalles:
+            </p>
+            <p>
+                <strong class="highlight">Descripción:</strong> {{{descripcion}}}
+            </p>
+            <p>
+                Puedes consultarlo y aprobarlo en la sección <strong>“Solicitudes” - “Ver Solicitudes”</strong> dentro
+                de la plataforma.
+            </p>
+            <p><strong>Revisar solicitud:</strong></p>
+            <div style="text-align: center;">
+                <a href="{{enlace}}" class="button">Revisar Solicitud Ahora</a>
+            </div>
+            <p>Gracias por darnos la oportunidad de ser parte de tu proyecto. Si necesitas ajustes, no dudes en
+                solicitarlos.<br>
+                Cordialmente,<br>
+                El equipo de Echo Nexus</p>
+        </div>
+        <div class="footer">
+            <p>© {{year}} Echo Nexus más que sonido, es estrategia </p>
+        </div>
+    </div>
+</body>
+
+</html>

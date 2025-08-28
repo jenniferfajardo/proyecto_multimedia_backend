@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva solicitud registrada</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .container-wrapper {
+            max-width: 550px;
+            margin: 50px auto;
+        }
+
+        .container {
+            padding: 40px;
+            background-color: #ffffff;
+            border-top: 10px solid #CA2355;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333333;
+            font-size: 24px;
+        }
+
+        .highlight {
+            color: #CA2355;
+            font-weight: bold;
+        }
+
+        p {
+            color: #555555;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #CA2355;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888888;
+        }
+
+        a:link, a:visited{
+            color: #ffffff;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            max-width: 200px;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-wrapper">
+        <div class="logo">
+            <img src="http://echonexus.co//src/assets/img/logo.png" alt="Logo Echo Nexus">
+        </div>
+        <div class="container">
+            <h1>📋 Nueva solicitud registrada</h1>
+            <p>
+                Estimado administrador, el usuario {{usuario}} ha registrado una nueva <strong>solicitud de {{tipo}} </strong> en el sistema con la siguiente descripción:
+            </p>
+            <p>
+                <strong class="highlight">Descripción:</strong> {{{descripcion}}}
+            </p>
+            <p>
+                Revisa los detalles de la solicitud en la opción Solicitudes - Ver Solicitudes:
+            </p>
+            <div style="text-align: center;">
+                <a href="{{enlace}}" class="button">Revisar solicitud</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p>© {{year}} Echo Nexus. Todos los derechos reservados.</p>
+        </div>
+
+    </div>
+</body>
+
+</html>
