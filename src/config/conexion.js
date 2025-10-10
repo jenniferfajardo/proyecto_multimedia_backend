@@ -57,8 +57,8 @@ export const getConnection = async () => {
 //    Devuelve una conexión y la libera automáticamente
 export const conexionBD = async () => {
   const connection = await pool.getConnection();
-  console.log("Conexión establecida");
+  //onsole.log("Conexión establecida");
   connection.release();
-  console.log("Conexión liberada");
+  //console.log("Conexión liberada");
   return connection;
 };

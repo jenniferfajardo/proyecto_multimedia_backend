@@ -74,20 +74,37 @@ export const añadirContenidoMultimedia = async (objetoContenido) => {
 
 
 export const añadirRecursoListaService = async (objetoContenido) => {
-  //console.log("Llegó el objeto "+ objetoContenido);
-  
   const conexion = await conexionBD();
-  const [resultado, campos] = await conexion.execute(
-    "INSERT INTO contenido_lista_recursos (respuesta_fk, 	lista_recursos_fk	) VALUES (?,?)",
-    [objetoContenido.respuesta_fk, objetoContenido.lista_recursos_fk]
-  );
-  conexion.release();
-  if (resultado.affectedRows === 0) {
-    throw createHttpError(400, "Error en la inserción de datos");
-  }
-  return resultado;
 
-}
+  try {
+    // 🔎 1. Verificar si el recurso ya está en la lista
+    const [existente] = await conexion.execute(
+      `SELECT * FROM contenido_lista_recursos 
+       WHERE respuesta_fk = ? AND lista_recursos_fk = ?`,
+      [objetoContenido.respuesta_fk, objetoContenido.lista_recursos_fk]
+    );
+
+    if (existente.length > 0) {
+      throw createHttpError(400, "El recurso ya está en esta carpeta");
+    }
+
+    // ✅ 2. Insertar si no existe
+    const [resultado] = await conexion.execute(
+      `INSERT INTO contenido_lista_recursos (respuesta_fk, lista_recursos_fk) VALUES (?, ?)`,
+      [objetoContenido.respuesta_fk, objetoContenido.lista_recursos_fk]
+    );
+
+    if (resultado.affectedRows === 0) {
+      throw createHttpError(400, "Error en la inserción de datos");
+    }
+
+    return resultado;
+  } finally {
+    // 🔒 Liberar conexión aunque ocurra error
+    conexion.release();
+  }
+};
+
 
 export const obtenerContenidoUltimoOrden = async (lista_reproduccion_fk) => {
   //console.log("La lista a buscar es ", lista_reproduccion_fk);

@@ -102,13 +102,11 @@ export const añadirContenidoMul = async (req, res) => {
 };
 
 export const añadirRecursoLista = async (req, res) => {
-  
-  const { respuesta_fk,lista_recursos_fk } = req.body;
+  const { respuesta_fk, lista_recursos_fk } = req.body;
 
-  console.log("Llegaron "+respuesta_fk,lista_recursos_fk );
-  
+  console.log("Llegaron", respuesta_fk, lista_recursos_fk);
+
   try {
-  
     const response = await añadirRecursoListaService({
       respuesta_fk,
       lista_recursos_fk,
@@ -117,17 +115,22 @@ export const añadirRecursoLista = async (req, res) => {
     if (!response) {
       return res
         .status(400)
-        .send(
-          "Error al intentar la inserción del recurso en la lista de recursos"
-        );
+        .json({ message: "Error al intentar insertar el recurso en la lista" });
     }
-    //console.log(response);
+
     res.status(200).json(response);
   } catch (error) {
-    console.log(error);
-    res.status(500).send("Error interno del servidor");
+    console.error("Error en añadirRecursoLista:", error.message);
+
+    // 👇 Usa el status del createHttpError si existe
+    const status = error.status || 500;
+    const message =
+      error.message || "Error interno del servidor";
+
+    res.status(status).json({ message });
   }
 };
+
 export const verCancionesLista = async (req, res) => {
   
   const { lista_reproduccion_fk } = req.params; 

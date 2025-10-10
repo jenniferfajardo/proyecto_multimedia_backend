@@ -38,21 +38,21 @@ const corsOptions = {
     "https://www.echonexus.co",
     "http://www.echonexus.co"
   ],
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
 };
 
-// 👇 usa SIEMPRE corsOptions, no pongas origin: "*"
+
 app.use(cors(corsOptions));
 
 app.use(json());
 app.use(express.json());
-app.use(urlencoded({ extended: true })); // configuración para recibir los datos de los formularios
+app.use(urlencoded({ extended: true })); 
 
 // Configuración de archivos estáticos
-app.use(express.static(join(dirnamePath, "/public"))); // configuración de archivos estáticos css, js, img...
-app.use("/uploads", express.static(join(dirnamePath, "/uploads"))); // configuración de archivos estáticos para uploads
+app.use(express.static(join(dirnamePath, "/public"))); 
+app.use("/uploads", express.static(join(dirnamePath, "/uploads"))); 
 
 // Configuración de sesión
 app.use(
@@ -63,6 +63,14 @@ app.use(
   })
 );
 
+app.use((error, req, res, next) => {
+  console.error("💥 Error capturado:", error.message);
+
+  const status = error.status || 500;
+  const message = error.message || "Error interno del servidor";
+
+  res.status(status).json({ message });
+});
 
 // Rutas
 app.use(`${prefix}/usuarios`, routerUsuarios);
